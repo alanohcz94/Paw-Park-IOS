@@ -1,0 +1,71 @@
+{
+  "expo": {
+    "name": "PawPark",
+    "slug": "pawpark",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/logo.png",
+    "scheme": "pawpark",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.pawpark.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "PawPark uses your location to show nearby hazards and let you report ones close to you.",
+        "NSCameraUsageDescription": "PawPark uses your camera to take photos of hazards you report.",
+        "NSPhotoLibraryUsageDescription": "PawPark accesses your photo library to attach photos to hazard reports."
+      }
+    },
+    "android": {
+      "package": "com.pawpark.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/logo.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/logo.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/images/logo.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": "https://replit.com/"
+        }
+      ],
+      "expo-font",
+      "expo-web-browser",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "PawPark uses your location to show nearby hazards."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PawPark accesses your photos to attach to hazard reports.",
+          "cameraPermission": "PawPark uses your camera to photograph hazards."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

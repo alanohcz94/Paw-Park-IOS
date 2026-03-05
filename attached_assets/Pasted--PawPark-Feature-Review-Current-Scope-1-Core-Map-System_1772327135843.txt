@@ -1,0 +1,293 @@
+🐾 PawPark – Feature Review (Current Scope)
+1️⃣ Core Map System
+📍 Interactive Singapore Map
+
+Google Maps API (web)
+
+Centered on Singapore
+
+Max zoom-out restricted to country level
+
+Auto-detect user GPS location
+
+Locks GPS during hazard reporting
+
+📌 Hazard Pins
+
+Color-coded severity:
+
+🔴 Red = Danger
+
+🟡 Yellow = Caution
+
+🟢 Green = Safe / Good Spot
+
+Zoom-based behavior:
+
+Zoom < 16 → cluster + color summary
+
+Zoom ≥ 16 → category icon + color background
+
+Pin animation on tap
+
+Clustering with breakdown (e.g., 3R, 2Y, 1G)
+
+🗂 Categories (Grouped by Severity)
+🔴 Red (Danger – Photo Required)
+
+Poison
+
+Broken Glass
+
+Ticks / Fleas hotspot
+
+Construction / Works
+
+Other (custom text allowed)
+
+100-character limit
+
+🟡 Yellow (Caution)
+
+Flooding
+
+Stray / Loose Animals
+
+Ants Nest
+
+Waste / Dog Poop
+
+Muddy Ground
+
+Recently Sprayed Area
+
+🟢 Green (Safe / Positive Spots)
+
+Dry / Clean Park
+
+Shaded Area
+
+Dog-Friendly Area
+
+Water Point Available
+
+Quiet Walking Zone
+
+2️⃣ Hazard Reporting Flow
+📝 3-Tap Report System
+
+Select severity (Red / Yellow / Green)
+
+Select category
+
+Confirm
+
+📸 Photo Logic
+
+Red = Photo required
+
+Yellow/Green = Optional
+
+If no photo → badge: “No photo”
+
+Prompt: “Photo helps others avoid exact spot (recommended)”
+
+📡 Location Accuracy Tracking
+
+Store GPS accuracy (e.g., ±12m)
+
+Show accuracy in pin tooltip
+
+Improves trust
+
+3️⃣ Hazard Detail Tooltip (On Pin Tap)
+Header
+
+Severity + Category (e.g., 🔴 Poison)
+
+Body
+
+Reported: “2h ago”
+
+Confirmations: “4”
+
+Expires in: “8 days”
+
+Distance from you: “120m”
+
+GPS Accuracy: “±12m”
+
+Actions
+
+✅ Confirm (within 200m only)
+
+🧭 Navigate (Open Google Maps)
+
+🖼 View Photo (if exists)
+
+🚩 Report inaccurate (future)
+
+4️⃣ Confirmation System
+
+Only within 200m radius
+
+Duplicate prevention per user
+
+Confirmation count visible
+
+Used for hazard credibility scoring
+
+5️⃣ Auto Expiry Logic
+
+Flooding → 48 hours
+
+Stray / Loose Animal → 24 hours
+
+Broken Glass / Ants Nest → 5 days
+
+Poison → 10 days
+
+Other → 3 days
+
+Green spots → longer duration (configurable)
+
+Hazards auto-expire unless reconfirmed.
+
+6️⃣ Filtering & Search
+🔍 Search Bar
+
+Search by park/location (e.g., Punggol Park)
+
+Returns grouped hazard summary by:
+
+Severity
+
+Category
+
+🎛 Filters
+
+Filter by severity
+
+Filter by category
+
+Toggle green spots
+
+7️⃣ Push Notification System (Planned/Required)
+
+Trigger when Red or Yellow hazard created
+
+Send to users within 200m
+
+Requires device token storage
+
+Future: confirmation-based push suppression
+
+8️⃣ Authentication
+
+Google OAuth login
+
+Store:
+
+Email
+
+Display name
+
+Profile photo
+
+Required login to:
+
+Report
+
+Confirm
+
+9️⃣ Database Design
+Tables:
+
+Users
+
+Hazards
+
+Confirmations
+
+(Future) Device Tokens
+
+Hazard fields include:
+
+Lat/Lng
+
+Accuracy
+
+Severity
+
+Category
+
+Photo URL
+
+Created At
+
+Expiry Time
+
+Confirmation Count
+
+🔟 UX Principles Implemented
+
+Mobile-first design
+
+One-handed interaction
+
+Low typing required
+
+Minimal friction reporting
+
+Quick open before walk use-case
+
+No comments (emoji-level feedback only)
+
+1️⃣1️⃣ Metrics & Tracking Ideas (Discussed)
+
+lastViewedAt per user
+
+lastConfirmedAt
+
+lastHazardCreatedAt
+
+Hazard density tracking
+
+Active users per zone
+
+Confirmations per hazard
+
+Retention tracking
+
+1️⃣2️⃣ Future Considerations
+
+Family location sharing
+
+Reputation / trust score
+
+AI spam filtering
+
+Hazard confidence scoring
+
+Moderator tools
+
+Geo-fencing alerts
+
+Business partnerships
+
+🔎 Big Picture Summary
+
+PawPark currently includes:
+
+✔ Real-time community hazard reporting
+✔ Geo-based validation
+✔ Expiry logic
+✔ Severity categorization
+✔ Map clustering logic
+✔ Confirmation system
+✔ Mobile-first UX
+✔ Push-ready architecture
+✔ Positive green reinforcement
+
+This is not a small MVP anymore.
+It’s a structured location-based community system.
